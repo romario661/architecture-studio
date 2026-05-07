@@ -1,0 +1,125 @@
+project Nossas chuteiras.com
+
+meta
+  target: none
+
+components
+
+  simple Home
+    description: contem uma barra de pesquisa
+    input:
+      iniciarpagina
+
+  simple Menubar
+    input:
+      click
+    output:
+      selecionadoLoja
+      selecionadosobrenois
+      selecionadohome
+      selecionadocontatos
+      selecionadologin
+
+  simple ProdutosEmOfertas
+    description: exibe produtos, filtra, e mostra em categorias
+
+  simple SobreNois
+    input:
+      iniciarpagina
+
+  simple Loja
+    description: com filtros produtos valores
+imagens de chuteiras
+    input:
+      iniciarpagina
+      clik
+    output:
+      aoclikarnoproduto
+
+  simple Contato
+    description: Telefone: (47) 3347-0208
+    input:
+      iniciarpagina
+
+  simple Login
+    description: logar com nome senha e botao de criar conta, "conta adm Romario senha 123"
+    input:
+      iniciarpagina
+      nome
+      senha
+    output:
+      selecionadoCriarConta
+      logadoUsuario
+      logadoAdm
+
+  simple CriarConta
+    input:
+      iniciaPagina
+      nome
+      senha
+    output:
+      seCriado
+
+  simple Dashboard
+    description: remover produto ,adicionar produtos 
+renomear produto, colar imagens ,editar preços
+    input:
+      iniciarpagina
+
+  simple Visualizar
+    description: aqui nessa aba o usuario vai poder selecionar o numero da chuteira e modelo da chuteira  campo, futsal, society
+    input:
+      iniciar
+    output:
+      aoclikarnocompra
+
+  simple Entrega
+    description: nessa pagina o cliente vai por o nome completo endereço nome da rua numero da casa cep cidade estado e vai poder fazer a compra via pix gerando um qrcode teste e ja vai saber o tempo da chegada da produto sendo q a entrega vai sair de balneario picaras  Balneário Piçarras (SC) cep 88380-000 utilizando API.
+    input:
+      iniciarpagina
+
+connections
+
+  [Menubar] <- [Home]
+    type: composition
+
+  [ProdutosEmOfertas] <- [Home]
+    type: composition
+
+  [Menubar].out:selecionadoLoja -> [Loja].in:iniciarpagina
+
+  [Menubar].out:selecionadosobrenois -> [SobreNois].in:iniciarpagina
+
+  [Menubar].out:selecionadohome -> [Home].in:iniciarpagina
+
+  [Menubar].out:selecionadocontatos -> [Contato].in:iniciarpagina
+    type: composition
+
+  [Login].out:selecionadoCriarConta -> [CriarConta].in:iniciaPagina
+
+  [Menubar].out:selecionadologin -> [Login].in:iniciarpagina
+
+  [Menubar] <- [Loja]
+    type: composition
+
+  [Menubar] <- [SobreNois]
+    type: composition
+
+  [Menubar] <- [Contato]
+    type: composition
+
+  [Menubar] <- [Login]
+    type: composition
+
+  [CriarConta].out:seCriado -> [Login].in:iniciarpagina
+
+  [Login].out:logadoUsuario -> [Home].in:iniciarpagina
+
+  [Login].out:logadoAdm -> [Dashboard].in:iniciarpagina
+
+  [Loja].out:aoclikarnoproduto -> [Visualizar].in:iniciar
+
+  [Visualizar].out:aoclikarnoproduto -> [Entrega].in:iniciarpagina
+    type: composition
+
+  [Visualizar].out:aoclikarnocompra -> [Entrega].in:iniciarpagina
